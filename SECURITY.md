@@ -1,21 +1,15 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Report problems against the latest [public release](https://github.com/Mcgee1704/DADFLIX/releases/latest) or `main`. If a problem only occurs in an older version, include the tag and say whether you have tested the current release. This is a community project without a guaranteed response time or a maintenance schedule for old releases.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Report privately
 
-## Reporting a Vulnerability
+Use [GitHub private vulnerability reporting](https://github.com/Mcgee1704/DADFLIX/security/advisories/new). Include the affected component, release or commit, operating system, expected behavior, observed result and a minimal example made with synthetic media. Describe the impact on the household, such as unexpected access to another person's files.
 
-Use this section to tell people how to report a vulnerability.
+Never attach personal clips, real catalogs, recordings of the household, account credentials, PINs, keys or unredacted logs. Keep sensitive details out of public issues and pull requests. Use the private report to discuss reproduction, a fix and disclosure.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## Deployment boundaries
+
+The web demo runs on loopback and has no authentication. The access policy is a separately tested model. A signed USB catalog does not encrypt media. Use a fresh export with only titles everyone holding the drive may see. See [Privacy](docs/Privacy.md) for the trust boundaries of the public player.
