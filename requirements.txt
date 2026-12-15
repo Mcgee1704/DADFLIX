@@ -1,0 +1,2 @@
+# Demo only. The core CLI uses the Python standard library.
+Pillow>=10.3

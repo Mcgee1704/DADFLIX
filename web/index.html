@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DADFLIX · Familienkino</title>
+<link rel="icon" href="wordmark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="saison.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div id="home">
+<header><img alt="DADFLIX" src="wordmark.svg">
+<nav aria-label="Mediathek"></nav>
+<span class="local"><i></i> Lokal</span>
+</header>
+<main>
+<section id="hero">
+<img id="cover" alt="">
+<div id="intro">
+<small id="type">DADFLIX</small>
+<h1 id="title">Familienkino</h1>
+<p id="summary" role="status">Die Mediathek wird geladen.</p>
+<div id="actions" class="buttons"></div>
+</div>
+<div id="steps"></div>
+</section>
+<div id="shelves"></div>
+</main>
+<footer>Macht dein Leben zu deinem Film.</footer>
+</div>
+<section id="viewer" hidden aria-label="Wiedergabe">
+<video playsinline id="movie"></video>
+<div id="shade">
+<div class="top"><button id="back" aria-label="Schließen">←</button><b id="name"></b></div>
+<div class="buttons center"><button id="minus" aria-label="Zehn Sekunden zurück">−10</button>
+<button id="play" aria-label="Wiedergabe umschalten">▶</button>
+<button id="plus" aria-label="Zehn Sekunden vor">+10</button></div>
+<div class="bottom">
+<p id="message" role="status"></p>
+<div class="buttons"><span id="elapsed"></span><input aria-label="Position" type="range" min="0" step=".1" id="track"><span id="time"></span></div>
+<div class="buttons" id="extra"><button id="marker">＋ Highlight</button><button id="marks" hidden>Marken</button>
+<button id="share" hidden>Teilen</button><a id="download" hidden>MP4 speichern</a>
+<label>Lautstärke <input id="volume" aria-label="Lautstärke" type="range" min="0" max="1" step=".05" value="0.8"></label>
+<button id="full">Vollbild</button></div>
+</div></div></section>
+</body></html>
