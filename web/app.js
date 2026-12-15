@@ -6,13 +6,13 @@ const store={
  set(key,value){try{localStorage.setItem('dadflix-'+key,JSON.stringify(value))}catch{}}
 };
 let openings=[],afterIntro=null;
-let items=[],page='Start',active=null,group=[],playing=null,serial=0,at=0,duration=0;
+let items=[],page='Home',active=null,group=[],playing=null,serial=0,at=0,duration=0;
 let paused=true,timer,previous,readyFile,marks=[],lastSaved=0;
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const key=f=>f.sha256;
 const saved=f=>store.get('pos-'+key(f));
 const liked=f=>store.get('list-'+key(f));
-const type=f=>f.series?f.series+' · Staffel '+f.season:f.kind;
+const type=f=>f.series?f.series+' · Season '+f.season:f.kind;
 const description=f=>[type(f),f.year,clock(f.duration),f.width>=3800?'4K':f.height>=1080?'HD':''].filter(Boolean).join('   ·   ');
 function button(root,title,action,style=''){
  const el=document.createElement('button');
@@ -23,14 +23,14 @@ function hero(f){
  $('actions').replaceChildren();$('steps').replaceChildren();
  $('cover').hidden=!f;
  $('type').textContent=f?description(f):'DADFLIX';
- $('title').textContent=f?f.title:'Meine Liste';
- $('summary').textContent=f?f.description||'':'Füge deiner Liste einen Film oder eine Folge hinzu.';
+ $('title').textContent=f?f.title:'My List';
+ $('summary').textContent=f?f.description||'':'Add a film or episode to your list.';
  if(!f)return;
  $('cover').src=f.id+'.jpg';
- button($('actions'),saved(f)>0?'▶  Fortsetzen':'▶  Abspielen',()=>start(f));
- if(saved(f)>0)button($('actions'),'Von vorn',()=>start(f,true));
- button($('actions'),liked(f)?'✓  Meine Liste':'＋  Meine Liste',()=>{
-  store.set('list-'+key(f),!liked(f));render(page,page==='Meine Liste'?null:f);
+ button($('actions'),saved(f)>0?'▶  Resume':'▶  Play',()=>start(f));
+ if(saved(f)>0)button($('actions'),'Start over',()=>start(f,true));
+ button($('actions'),liked(f)?'✓  My List':'＋  My List',()=>{
+  store.set('list-'+key(f),!liked(f));render(page,page==='My List'?null:f);
   ($('actions').lastChild||document.querySelector('nav button')).focus()
  });
  for(const x of group.slice(0,5)){
@@ -52,14 +52,14 @@ function shelf(label,entries){
 function render(tab,choice){
  page=tab;
  for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-current',tab===el.textContent?'page':'false');
- group=items.filter(f=>tab==='Start'||(tab==='Meine Liste'?liked(f):f.kind===({'Filme':'Film','Serien':'Folge','Shorts':'Short'})[tab]));
+ group=items.filter(f=>tab==='Home'||(tab==='My List'?liked(f):f.kind===({'Films':'Film','Series':'Episode','Shorts':'Short'})[tab]));
  $('shelves').replaceChildren();
  hero(choice||group[0]);
- if(tab==='Start')shelf('Weiterschauen',group.filter(f=>saved(f)>0));
- if(tab==='Serien'){
+ if(tab==='Home')shelf('Weiterschauen',group.filter(f=>saved(f)>0));
+ if(tab==='Series'){
   for(const label of new Set(group.map(type)))shelf(label,group.filter(f=>type(f)===label))
  }else{
-  shelf(tab==='Start'?'Heute im Familienkino':tab,group.filter(f=>f.kind!=='Short'));
+  shelf(tab==='Home'?'Family movie night':tab,group.filter(f=>f.kind!=='Short'));
   shelf('Shorts',group.filter(f=>f.kind==='Short'))
  }
 }
@@ -99,7 +99,7 @@ function seek(to,coarse=false){
  if(tv)send('seek',{ms:Math.round(to*1000),coarse});else video.currentTime=to;
  reveal()
 }
-function fail(){state(true);$('message').textContent='Wiedergabe fehlgeschlagen. Prüfe Datei, Codec und Speicher.'}
+function fail(){state(true);$('message').textContent='Playback failed. Check the file, codec and storage.'}
 window.dadflixState=(id,event,pos,len)=>{
  if(!playing||id!==serial)return;
  if(event==='error')return fail();
@@ -128,7 +128,7 @@ async function enableShare(f,id){
 $('share').onclick=async()=>{
  if(!readyFile||!playing?.share)return;
  try{await navigator.share({files:[readyFile],title:playing.title})}
- catch(e){if(e.name!=='AbortError')$('message').textContent='Teilen nicht möglich. MP4 lokal speichern.'}
+ catch(e){if(e.name!=='AbortError')$('message').textContent='Sharing failed. Save the MP4 locally.'}
 };
 function finishIntro(){
  const next=afterIntro;
@@ -148,7 +148,7 @@ function start(f,restart=false,skipIntro=false){
  playing=f;serial++;lastSaved=0;
  const t=restart?0:saved(f);
  marks=store.get('marks-'+key(f),[]);$('marks').hidden=!marks.length;$('marker').hidden=f.kind==='Short';
- $('marker').textContent=afterIntro?'Intro überspringen':'＋ Highlight';
+ $('marker').textContent=afterIntro?'Skip intro':'＋ Highlight';
  $('home').hidden=true;$('viewer').hidden=false;$('name').textContent=f.title;$('message').textContent='';
  $('play').focus();state(true);update(t,f.duration);enableShare(f,serial);
  if(tv){
@@ -163,7 +163,7 @@ $('marker').onclick=()=>{
  if(!playing||at>=duration||marks.length>=12)return;
  marks=[...new Set([...marks,+at.toFixed(2)])].sort((a,b)=>a-b);
  store.set('marks-'+key(playing),marks);$('marks').hidden=false;
- $('message').textContent='Highlight bei '+clock(at)+' gespeichert';reveal()
+ $('message').textContent='Highlight saved at '+clock(at);reveal()
 };
 $('marks').onclick=()=>{$('message').textContent=JSON.stringify({from:playing.id,marks});reveal()};
 $('volume').oninput=e=>{if(tv)send('level',{volume:+e.target.value});else video.volume=+e.target.value;reveal()};
@@ -200,9 +200,9 @@ document.onkeydown=e=>{
 fetch('catalog.json').then(r=>r.json()).then(data=>{
  openings=data.titles.filter(f=>f.kind==='Intro');
  items=data.titles.filter(f=>f.kind!=='Intro');
- for(const name of ['Start','Serien','Filme','Shorts','Meine Liste']){
+ for(const name of ['Home','Series','Films','Shorts','My List']){
   button(document.querySelector('nav'),name,e=>{render(name);e.currentTarget.focus()})
  }
- render('Start');
+ render('Home');
  if(tv)$('actions').firstChild.focus();
-}).catch(e=>{console.error(e);$('summary').textContent='Kein lesbarer DADFLIX-Katalog gefunden.'})
+}).catch(e=>{console.error(e);$('summary').textContent='Could not read the DADFLIX catalog.'})

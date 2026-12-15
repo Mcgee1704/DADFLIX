@@ -20,7 +20,7 @@ if [ ! -e "$state/app.p12" ]; then
    -alias dadflix -keyalg RSA -keysize 3072 -dname 'CN=DADFLIX' -validity 10000
 fi
 mkdir "$tmp/assets/web"
-cp web/{index.html,wordmark.svg,style.css,saison.js,app.js} "$tmp/assets/web/"
+cp web/{index.html,wordmark.svg,style.css,season.js,app.js} "$tmp/assets/web/"
 aapt2 compile --dir android/res -o "$tmp/res.zip"
 aapt2 link -I "$sdk" --manifest android/AndroidManifest.xml -A "$tmp/assets" -o "$tmp/base.apk" "$tmp/res.zip"
 javac -source 8 -target 8 -classpath "$sdk" -d "$tmp/classes" android/{MainActivity,UsbArchive,UsbPlayer}.java

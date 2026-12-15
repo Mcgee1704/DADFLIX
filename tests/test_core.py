@@ -6,6 +6,19 @@ from dadflix import highlights, plan_rows, external, ROOT, frame
 from server import interval
 
 class Pipeline(unittest.TestCase):
+    def test_episode_plans_from_both_releases(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder=Path(d)
+            (folder/"clip.mp4").touch()
+            book=folder/"cuts.json"
+            for kind in ("Episode","Folge"):
+                item=dict(id="demo",title="Review",audience="family",kind=kind,
+                          series="On the Road",season=1,cuts=[["clip.mp4",0,1]])
+                book.write_text(json.dumps({"version":1,"titles":[item]}))
+                [(entry,cuts)]=plan_rows(book)
+                self.assertEqual(entry["kind"],"Episode")
+                self.assertEqual(cuts,[(folder/"clip.mp4",0,25)])
+
     def test_return_to_originals(self):
         cuts=[("a",25,175),("b",250,400)]
         self.assertEqual(highlights(cuts,[5]),[("a",75,175),("b",250,350)])

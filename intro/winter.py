@@ -55,20 +55,20 @@ def render(temp, kids):
         finally:
             video.stdout.close()
         if video.wait():
-            raise RuntimeError("Fehler beim Rendern von " + name)
+            raise RuntimeError("Failed to render " + name)
     sp.run(FFMPEG+["-i", master, "-vf", "scale=1920:1080:flags=lanczos", *options,
             "-level:v", "4.1", "-maxrate", "10M", "-bufsize", "12M", "-c:a", "copy", hd],
            check=True)
     sp.run(FFMPEG+["-ss", "2" if kids else "4", "-i", hd, "-frames:v", "1",
             "-q:v", "2", temp / (name + ".jpg")], check=True)
-    print(name, "fertig", flush=True)
+    print(name, "ready", flush=True)
 
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir=HERE) as folder:
         folder = Path(folder)
         sp.run(["g++", "-std=c++17", "-fopenmp", "-O3", "-march=native", "-ffast-math",
-                "-DDADFLIX_WINTER", "titel.cpp", "-o", folder/"intro"], cwd=HERE, check=True)
+                "-DDADFLIX_WINTER", "title.cpp", "-o", folder/"intro"], cwd=HERE, check=True)
         for kids in [False, True]:
             render(folder, kids)
         for path in folder.glob("DADFLIX*"):

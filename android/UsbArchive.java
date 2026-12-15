@@ -74,7 +74,7 @@ final class UsbArchive {
    data=new FileInputStream(checked(f.getParentFile(),name));mime="image/jpeg";
   }else{
    switch(name){
-    case "saison.js":case "app.js":mime="text/javascript";break;
+    case "season.js":case "app.js":mime="text/javascript";break;
     case "index.html":mime="text/html";break;
     case "style.css":mime="text/css";break;
     case "wordmark.svg":mime="image/svg+xml";break;

@@ -7,17 +7,17 @@ import subprocess as sp
 
 W, H = 1280, 720
 SCENES = [
-    ("licht", "Das letzte Licht", "Eine Insel, ein Leuchtturm und die letzten Minuten vor der Nacht.",
+    ("light", "The Last Light", "On a tiny island, a lighthouse keeper waits for the last boat before dark.",
      ("#202449", "#df5861", "#ffba62", "#ffd9a1", "#ad4756", "#602c49", "#231d39", "#100f26")),
-    ("wind", "Aufwind", "Drei Ballons treiben über den ersten Pass.",
+    ("wind", "Updraft", "Three balloons drift over the first mountain pass.",
      ("#095a80", "#3bbdc5", "#ffdfad", "#fff4ce", "#49889e", "#206477", "#113e59", "#081e34")),
-    ("zug", "Nachtzug", "Das letzte beleuchtete Abteil rollt über die Brücke.",
+    ("train", "Night Train", "One last lit compartment rolls across the bridge.",
      ("#111438", "#544793", "#f39897", "#ffdbb3", "#7d5c9d", "#452b6e", "#221a4b", "#100e28")),
-    ("wald", "Am stillen See", "Ein Zelt, ein See und plötzlich das erste Licht.",
+    ("lake", "At the Quiet Lake", "A tent by the water catches the first light of dawn.",
      ("#145249", "#55b29c", "#e7d598", "#fce097", "#4d9082", "#2c6e69", "#19434e", "#09222a")),
-    ("sand", "Staub aus Gold", "Hinter der Düne steht ein einsamer Kaktus.",
+    ("sand", "Gold Dust", "Beyond the dunes, a single cactus stands against the sun.",
      ("#442239", "#e3663b", "#fcbc56", "#ffebaa", "#d36535", "#983e30", "#632036", "#2b1930")),
-    ("mond", "Mondfahrt", "Ein Segel, ein Mond und der Weg nach Hause.",
+    ("moon", "Moon Passage", "A lone sail follows the moon home.",
      ("#061437", "#234487", "#ae99dc", "#fff0d9", "#624e94", "#323f7b", "#14274d", "#08132b")),
 ]
 
@@ -144,14 +144,14 @@ def generate(folder):
             for n in range(150):
                 encoder.stdin.write(draw(bg,k,c,n/25).tobytes())
         if encoder.returncode:
-            raise RuntimeError("Demo-Encoder")
+            raise RuntimeError("Demo encoder failed")
         row = dict(id=key, title=title, description=desc, audience="family", year=2026,
                    kind="Film", cuts=[[key+".mp4", 0, 6]])
         if k in (1,2,3):
-            row.update(kind="Folge", series="Unterwegs", season=1 if k!=3 else 2)
+            row.update(kind="Episode", series="On the Road", season=1 if k!=3 else 2)
         titles.append(row)
-    titles[0]["cuts"] += [["mond.mp4",.5,5.5],["licht.mp4",2,6]]
-    (folder/"demo.srt").write_text("1\n00:00:00,300 --> 00:00:02,800\n[Ein Ton klingt an]\n",encoding="utf-8")
-    titles.append({"id":"signal","title":"Ein Signal","kind":"Short","year":2026,"audience":"family",
-                   "from":"licht","marks":[5],"focus":.88,"captions":"demo.srt"})
+    titles[0]["cuts"] += [["moon.mp4",.5,5.5],["light.mp4",2,6]]
+    (folder/"demo.srt").write_text("1\n00:00:00,300 --> 00:00:02,800\n[A note rings out]\n",encoding="utf-8")
+    titles.append({"id":"signal","title":"The Signal","kind":"Short","year":2026,"audience":"family",
+                   "from":"light","marks":[5],"focus":.88,"captions":"demo.srt"})
     (folder/"cuts.json").write_text(json.dumps({"version":1,"titles":titles},ensure_ascii=False,indent=2))

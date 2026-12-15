@@ -1,24 +1,24 @@
 # DADFLIX
 
-**Macht dein Leben zu deinem Film.**
+**Turn your life into a movie.**
 
-Mittags hatte ich einen Ordner voller einzelner Filme. Am Abend saß meine Familie vor dem Fernseher und konnte zwischen Folgen, Filmen und Shorts wählen. Der Rechner durfte aus bleiben. Für mich war das der entscheidende Moment. Aus Dateien, die ich irgendwann einmal schneiden wollte, wurde ein gemeinsamer Filmabend.
+At noon I had a drive full of individual films. That evening my family was on the couch choosing episodes, films and shorts on our TV. We could turn the computer off. For years I had been saving things to edit someday. This was the first time we could sit down and watch them together.
 
-![Die Startseite der echten DADFLIX-Demo mit einem animierten Leuchtturm am Abend](docs/images/arrival.png)
+![The Last Light on the DADFLIX home screen, with a lighthouse at sunset](docs/images/arrival.png)
 
-[Demo ausprobieren](#in-wenigen-schritten-zum-ersten-filmabend) · [Wiki](https://github.com/Mcgee1704/DADFLIX/wiki) · [Anleitung für KI-Agenten](AGENTS.md) · [TV-Messung](docs/Messprotokoll.md) · [Intros und Demo herunterladen](https://github.com/Mcgee1704/DADFLIX/releases/tag/v0.1.0)
+[Try the demo](#your-first-movie-night) · [Read the wiki](https://github.com/Mcgee1704/DADFLIX/wiki) · [Give an AI agent the brief](AGENTS.md) · [Inspect the TV measurements](docs/Playback-study.md) · [Download the demo and intros](https://github.com/Mcgee1704/DADFLIX/releases/tag/v0.2.0)
 
-## Was ist DADFLIX?
+## What is DADFLIX?
 
-DADFLIX ist eine persönliche Mediathek für eigene Aufnahmen. Das Wortspiel verbindet **DAD**, **DEADFLIX** und **Netflix**. Im Vorspann verschwindet das E. Der Spruch dazu lautet *Totgesagte streamen länger.* Ein unabhängiges Familienprojekt, ohne Verbindung zu Netflix. Wer das Familienkino betreut, übernimmt die Rolle DAD.
+DADFLIX turns a list of cuts into a personal movie library. You can play the result in Chrome, take a signed copy to an Android TV and mark moments for vertical shorts. The edit plan keeps a path back to every original shot. A highlight that crosses a cut can use both original clips, even after you have exported the episode.
 
-Die Idee ist einfach. Eine KI kann Material sichten, ein Gespräch in seinem Zusammenhang belassen, Schnitte begründen und eine maschinenlesbare Liste schreiben. DADFLIX führt diese Liste lokal aus. Die gleiche Zeitachse führt vom fertigen Film wieder zu jedem Original. So wird aus einer Markierung im Player ein Hochkantfilm, ohne die bereits komprimierte Folge noch einmal zuzuschneiden.
+An AI assistant can review footage with you, explain its editorial choices and write the plan. FFmpeg renders it locally. For a family movie night, you can skip dragging clips around a timeline or signing up for a streaming host. You still decide what makes a good story and who gets to see it.
 
-Für den Filmabend können der manuelle Schnitt am Zeitstrahl und das Hosting bei einem Streamingdienst entfallen. Jemand muss weiterhin entscheiden, was eine gute Geschichte ergibt und wer sie sehen darf.
+The name plays on **DAD**, **DEADFLIX** and **Netflix**. The E drops out of the opening title. *The undead stream longer.* DAD is the person looking after the library. This is an independent family project with no affiliation with Netflix.
 
-## In wenigen Schritten zum ersten Filmabend
+## Your first movie night
 
-Unter Linux mit Python ab 3.10, FFmpeg und ffprobe im Suchpfad. FFmpeg braucht libx264, AAC und für die Demo den Untertitelfilter libass. Pillow zeichnet die Demo. Kein Konto, API-Schlüssel oder KI-Modell zum Starten erforderlich.
+On Linux, install Python 3.10 or later, FFmpeg and ffprobe. Use an FFmpeg build with libx264, AAC and libass. Pillow draws the demo. You can start without an account, API key or AI model.
 
 ```bash
 git clone https://github.com/Mcgee1704/DADFLIX.git
@@ -30,42 +30,42 @@ python dadflix.py demo "$HOME/DADFLIX-Demo"
 python dadflix.py serve "$HOME/DADFLIX-Demo/DADFLIX" --share signal
 ```
 
-Öffne [DADFLIX auf dem eigenen Rechner](http://127.0.0.1:8791/). Für einen zweiten Durchlauf einen neuen Zielordner verwenden. Die Demo erzeugt sechs animierte Postkarten, einen Schnitt über drei Einstellungen und einen siebten Titel als Short. Alle sichtbaren Landschaften und Töne sind künstlich erzeugt. [Vorgerenderte Demo und eigene Aufnahmen](docs/Schnellstart.md).
+Open [DADFLIX on this computer](http://127.0.0.1:8791/). The demo draws six animated postcards and makes seven playable titles, including a vertical short. All the landscapes and sounds are synthetic. Use a fresh output directory for another run. To skip rendering, [start with the prebuilt library](docs/Quickstart.md).
 
-1. Spiele **Das letzte Licht** ab. Bei Sekunde sechs wechselt der Film vom Leuchtturm zum Segelboot.
-2. Drücke **S** oder **Highlight**. **Marken** zeigt die Zeiten für den nächsten Schnittplan.
-3. Öffne **Shorts → Ein Signal**. Der vorbereitete Short überquert denselben Schnitt bei einer Marke auf Sekunde fünf.
-4. Über **Serien** findest du die zwei Staffeln von *Unterwegs*. Die Liste und der Wiedergabestand bleiben auf dem Gerät.
+1. Play **The Last Light**. Six seconds in, the view cuts from the lighthouse to a sailboat.
+2. Press **S** or select **Highlight**. **Markers** shows the times you can copy into your next edit plan.
+3. Choose **Shorts → The Signal**. This example uses a preselected mark at five seconds. Watch the change of shot carry through into the vertical version.
+4. Choose **Series → On the Road** to browse the two seasons. Save a favorite to **My List**.
 
-![DADFLIX zeigt die erste Staffel von Unterwegs](docs/images/library.png)
+![The two seasons of On the Road in the public demo](docs/images/library.png)
 
-## Was ist tatsächlich enthalten?
+## What you can build
 
-| Funktion | Öffentliches Projekt | Familienbetrieb vom 15. Dezember 2026 |
+| Feature | In this repository | In the original household installation |
 |---|---|---|
-| Schnitt | JSON-Schnittplan, lokale Wiedergabe, automatische Poster, optionale LUT und SRT, Prüfung jeder Ausgabe | KI-gestützte Sichtung, eigenständige Folgen, O-Ton, Schnittbilder und mehrere Tonfassungen |
-| Serien | Gruppierung nach Serie und Staffel | Eigene Staffelkarten, Episoden, bewegte Empfehlungen |
-| Shorts | 1–12 Marken, Rückrechnung auf Originale, 1080 × 1920, wählbarer Bildausschnitt | Zusätzlich Szenen- und Pausensuche, Motivverfolgung, typografische Vorlagen |
-| Fernseher | Baubare Android-App für den beschriebenen USB-Fall, signierter Katalog, nativer Player | Auf einem Xiaomi mit Android 9 getestet, zusätzlich laufender Abgleich |
-| Privatsphäre | Nur explizit für die Familie exportierte Titel. Separat getestetes Rollenmodell | Entsperrung der Verwaltung, Sichtbarkeit, Anmerkungen und Freigabe je Fassung |
-| Teilen | Explizit erlaubte IDs erhalten eine lokale Dateiübergabe per Web Share oder MP4-Download | Ein Klick beauftragt die lokale YouTube-Redaktion mit Prüfung und Planung in Chrome |
+| Editing | JSON edit plan, source checks, FFmpeg render, optional LUT and captions, UHD decision, poster and full decode | Local ingest, editorial review, dialogue restoration and shot-based stabilization |
+| Series | Group episodes by series and season | Season artwork, episode views and motion previews |
+| Shorts | 1–12 highlights, source mapping, 1080 × 1920 framing and adjustable crop | Scene and pause analysis, subject tracking and graphic templates |
+| Television | Buildable Android USB player with a signed catalog | Tested on a Xiaomi Android 9 TV with an additional sync service |
+| Privacy | Explicit family exports, separate policy model and tests | PIN access, profiles, notes and permissions for each version |
+| Sharing | Enable individual IDs for Web Share or MP4 download | A single owner action queues a review and scheduling job in YouTube Studio |
 
-**Ein Klick ist eine Entscheidung.** Im Familienbetrieb darf nur das entsperrte Hauptprofil den Veröffentlichungsauftrag erteilen. Der Auftrag bleibt bei fehlenden Rechten oder Qualitätsproblemen gesperrt. Der öffentliche Player kann auf unterstützten Systemen den Teilen-Dialog öffnen. Dort wählst du Empfänger und Ziel. Er besitzt weder Plattformzugänge noch einen unbeaufsichtigten Uploader. [Was genau nach dem Klick passiert](docs/Teilen.md).
+**One click can authorize the work.** In the household installation only the unlocked owner can queue a publication. Missing rights or failed quality checks block the job. The public player opens the system share sheet where supported. You choose the recipient and confirm the transfer. No channel credentials or unattended uploader are included. [Follow the publishing workflow](docs/Sharing.md).
 
-![Der Player zeigt eine gespeicherte Highlight-Marke vor einem Segelboot](docs/images/player.png)
+![The player shows a highlight marker over a sailboat](docs/images/player.png)
 
-## Warum der Fernseher geruckelt hat
+## What we learned from stuttering on the TV
 
-Ein erfolgreicher Dateiexport garantiert noch keine ruhige Bildausgabe. Wir prüften alle **170 MP4-Dateien** am Gerät in Ausschnitten und die zugehörigen Quellen am Rechner vollständig. Unter den 188 Prüfstellen waren 24 für sechs 4K-Filme. Beim letzten regulären Messwert je Stelle gab es nach der Anlaufphase **0 weitere verworfene Bilder**. Während des Anlaufs blieben Bildabstände bis 198,3 ms. Das ist eine Messung auf einem Gerät und keine Garantie für andere Fernseher.
+A file can decode perfectly and still stutter on screen. We sampled all **170 MP4 files** on the television and decoded the corresponding workstation files in full. Of 188 test positions, 24 covered six 4K films. At the last regular observation for each position the decoder reported **zero additional dropped frames after startup**. Startup gaps still reached 198.3 ms. This was one device and a mix of initial and follow-up observations.
 
-[Versuch, Grenzen und Ergebnisse](docs/Messprotokoll.md) · [242 anonymisierte Messzeilen](docs/measurements.csv) · [Auswertung mit Python](tools/report.py)
+[Method, results and limits](docs/Playback-study.md) · [242 anonymized measurements](docs/measurements.csv) · [Recalculate the results](tools/report.py)
 
-## Nachbauen und verstehen
+## Build your own
 
-- [Wie der Tag verlief](docs/Entstehung.md) und [wie aus Rohmaterial eine Geschichte entsteht](docs/Schnitt.md)
-- [TV-App bauen, USB vorbereiten und prüfen](docs/Fernseher.md)
-- [Vorspann mit eigener Animation und eigenem Klang](docs/Intros.md)
-- [Sichtbarkeit, Schutz der Originale und Freigaben](docs/Privatsphaere.md)
-- [Anweisungen für KI-Systeme](AGENTS.md) und [Quellen mit Verwendungszweck](docs/Quellen.md)
+- [From a folder to a movie night](docs/Story.md) and [how to edit an episode](docs/Editing.md)
+- [Build the TV app and prepare a USB drive](docs/Android-TV.md)
+- [Render the opening titles and original sound](docs/Intros.md)
+- [Protect sources and manage access](docs/Privacy.md)
+- [Instructions for AI agents](AGENTS.md) and [sources and tools](docs/References.md)
 
-**Projektstand 0.1.0.** Die öffentliche Implementierung ist eine portable Fassung. Die Messergebnisse gehören zum Familienaufbau mit Player 2.3. Kein privater Film, kein echter Titelkatalog und kein privater Geräteschlüssel gehören zum Repository. Der Code steht unter der [MIT-Lizenz](LICENSE).
+**Public release 0.2.0.** The TV measurements cover household player 2.3. All published scenes were made for this demo. The [MIT license](LICENSE) covers the project code. Your recordings stay yours.

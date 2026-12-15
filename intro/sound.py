@@ -1,4 +1,4 @@
-"""Eigenes Stereo-Sounddesign aus Oszillatoren, Rauschen und berechneten Raumreflexionen."""
+"""Original stereo sound design using oscillators, noise and simulated reflections."""
 import numpy as np, wave, os
 from pathlib import Path
 os.chdir(Path(__file__).absolute().parent)

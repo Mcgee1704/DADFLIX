@@ -49,7 +49,7 @@ def run(out,profile):
         port = int(sys.argv[2]) if len(sys.argv)>2 else 8791
         cmd("url", {"url":f"http://127.0.0.1:{port}/"})
         wait("document.querySelectorAll('.tile').length===7")
-        assert js("return items.map(x=>x.id)") == ["licht","wind","zug","wald","sand","mond","signal"]
+        assert js("return items.map(x=>x.id)") == ["light","wind","train","lake","sand","moon","signal"]
         wait("document.querySelector('#cover').naturalWidth>0 && [...document.querySelectorAll('.tile img')].slice(0,4).every(x=>x.complete)")
         shot("arrival")
         js("document.querySelector('#actions button').click()")

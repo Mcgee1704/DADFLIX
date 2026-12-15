@@ -1,4 +1,4 @@
-// Das lokale Gerät entscheidet bei jedem Start neu, auch ohne Internet.
+// Check the device calendar on every start, including offline playback.
 const DadflixIntro = {
   winter(date = new Date()) {
     const month = date.getMonth();

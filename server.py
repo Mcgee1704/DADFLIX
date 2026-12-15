@@ -24,7 +24,7 @@ def interval(value, n):
 
 def handler(base, share):
     catalog = json.loads((base/"catalog.json").read_text())
-    routes = {"/"+file:WEB/file for file in ("index.html","style.css","app.js","saison.js","wordmark.svg")}
+    routes = {"/"+file:WEB/file for file in ("index.html","style.css","app.js","season.js","wordmark.svg")}
     routes["/"] = routes["/index.html"]
     approved = set(share)
     for row in catalog["titles"]:
@@ -37,10 +37,10 @@ def handler(base, share):
             name = key+ext
             file = base/name
             if file.is_symlink() or not file.is_file():
-                raise ValueError("Mediendatei fehlt")
+                raise ValueError("Missing media file")
             routes["/"+name] = file
     if approved:
-        raise ValueError("Freigabe für unbekannte ID")
+        raise ValueError("Unknown sharing ID")
 
     class Catalog(BaseHTTPRequestHandler):
         def log_message(self, *_):
@@ -105,7 +105,7 @@ def handler(base, share):
 
 def serve(folder, port, share):
     with ThreadingHTTPServer(("127.0.0.1",port),handler(folder,share)) as http:
-        print(f"DADFLIX läuft auf http://127.0.0.1:{http.server_port}",flush=True)
+        print(f"DADFLIX is running at http://127.0.0.1:{http.server_port}",flush=True)
         try:
             http.serve_forever()
         except KeyboardInterrupt:

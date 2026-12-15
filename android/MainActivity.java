@@ -30,7 +30,7 @@ public class MainActivity extends Activity {
   catch(Exception unavailable){
    TextView error=new TextView(this);
    error.setGravity(Gravity.CENTER);error.setTextSize(23);
-   error.setText("DADFLIX\nSignierten USB-Speicher und Leserecht prüfen.\nDanach die App erneut öffnen.");
+   error.setText("DADFLIX\nCheck the signed USB archive and read access.\nThen reopen the app.");
    setContentView(error);return;
   }
   FrameLayout frame=new FrameLayout(this);
