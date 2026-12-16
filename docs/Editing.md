@@ -6,6 +6,14 @@ Write one question the viewer can answer by the end. What is someone trying to d
 
 In the household project we kept the originals, editing notes and work files separate. The assistant recorded source time, audio track, editorial purpose and unresolved questions. The [agent brief](../AGENTS.md) explains the editorial work. The portable renderer takes a reviewed [edit plan](Quickstart.md).
 
+## Recover a family story from an archive
+
+An inbox scan can miss recordings inside a compressed archive. List the archive first. Copy only the selected video members into a private work folder and verify their sizes and checksums. Keep the archive intact. Log the archive, member, original time range and reason for each cut in the private shot log. Give the renderer the extracted video paths.
+
+Listen for a question that comes back later. A child might describe a first rehearsal at breakfast and ask a parent the same question backstage. Keep the pause before the reply. A short shot of the walk between rooms can carry the change in sound. End on a reaction from that day. If another recording tells a different story, give it its own entry.
+
+Review names spoken in the background, signs, addresses and other people in the frame. Decide who may watch the finished film before exporting it. Keep the source log, recordings and real catalog out of the public repository.
+
 ## A highlight crossing a cut
 
 | Program seconds | Original | Source seconds |

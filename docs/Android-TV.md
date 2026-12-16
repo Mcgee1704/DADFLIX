@@ -36,3 +36,34 @@ adb -s "$TV" install -r "$keys/DADFLIX.apk"
 The [Android app](../android/MainActivity.java) bundles the interface. Android's [MediaPlayer](https://developer.android.com/reference/android/media/MediaPlayer) uses a [signed archive index](../android/UsbArchive.java). The [player](../android/UsbPlayer.java) buffers reads and separates preparation, seeking and playback. The portable app needs no Internet permission. It expects a modern WebView and access to a volume under `/storage`. Newer devices may need an adaptation to the [Storage Access Framework](https://developer.android.com/training/data-storage/shared/documents-files).
 
 The household installation also synchronizes with a paired TV. It checks free space, transfers missing files, verifies each transfer and replaces the signed catalog last. This requires an established device connection. The [measurements](Playback-study.md) cover household player 2.3. We compiled and signed the public build separately. Test it on your own hardware.
+
+## Check for missing titles before replacing a library
+
+A successful decode covers the files listed in the new catalog. An unavailable source drive can still leave an entire season out of that catalog. Compare the two title lists before updating the drive. The example below reads both exports without changing them.
+
+```bash
+python3 - "/path/to/previous/DADFLIX" "/path/to/new/DADFLIX" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+
+def titles(folder):
+    rows = json.loads((Path(folder) / "catalog.json").read_text(encoding="utf-8"))["titles"]
+    by_id = {row["id"]: row["sha256"] for row in rows}
+    if len(rows) != len(by_id):
+        raise SystemExit("Duplicate title ID")
+    return by_id
+
+old, new = map(titles, sys.argv[1:])
+missing = old.keys() - new.keys()
+print("Added", sorted(new.keys() - old.keys()))
+print("Changed", sorted(k for k in old.keys() & new.keys() if old[k] != new[k]))
+print("Missing", sorted(missing))
+if missing:
+    raise SystemExit("Review removals before replacing the library")
+PYTHON
+```
+
+Check unexpected gaps against the original edit plan and the intended audience. A removal may reflect a privacy decision. Never restore a title from an older drive on the strength of its ID alone.
+
+In a custom Linux sync service, identify the expected source volume by filesystem UUID. A device number can change after a reboot. Check the movie and poster hashes separately with the verification command above. Keep the last working catalog in place until the new files and permissions have been verified.
