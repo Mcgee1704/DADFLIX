@@ -33,6 +33,8 @@ class Title:
     # None allows every paired device. An empty set allows none.
     devices: FrozenSet[str] | None = None
     ready: bool = True
+    kids_only: bool = False
+    local_only: bool = False
 
 
 def authenticated(h: Household, s: Session) -> bool:
@@ -50,11 +52,21 @@ def can_view(h: Household, s: Session, t: Title) -> bool:
         return False
     if is_admin(h, s):
         return True
+    if t.private:
+        return False
     if t.devices is not None and s.device not in t.devices:
         return False
     if s.profile in h.children:
         return s.profile in t.children
-    return not t.private or s.profile in t.adults
+    return not t.kids_only and (not t.adults or s.profile in t.adults)
+
+
+def can_publish(h: Household, s: Session, t: Title, *, sources=()) -> bool:
+    # Resolve all source titles on the server, including original episodes for shorts.
+    return is_admin(h, s) and all(
+        item.ready and not (item.private or item.local_only or item.kids_only)
+        for item in (t, *sources)
+    )
 
 
 def can_edit(h: Household, s: Session, owner: str) -> bool:
@@ -78,6 +90,7 @@ def set_access(h: Household, s: Session, title: Title, *, private: bool,
     if (not adults <= h.adults or not children <= h.children
             or (devices is not None and not devices <= h.devices.keys())):
         raise ValueError("Unknown profiles or devices")
-    return replace(title, private=private, adults=frozenset(adults),
-                   children=frozenset(children),
+    return replace(title, private=private,
+                   adults=frozenset() if private else frozenset(adults),
+                   children=frozenset() if private else frozenset(children),
                    devices=None if devices is None else frozenset(devices))

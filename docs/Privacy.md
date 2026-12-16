@@ -22,6 +22,8 @@ The [policy model](../policy/access.py) and [tests](../policy/test_access.py) ru
 
 The [PIN example](../policy/pin.py) uses a different random salt per record and checks the paired device and administrator profile. The session starts locked. A service must authorize enrollment, keep records private, limit attempts, expire sessions and invalidate them when access changes. The [setup wizard](https://github.com/Mcgee1704/DADFLIX/wiki/Household-setup) is a proposal for a future release.
 
+- Start with a profile chooser. Use the last choice for focus. A private title is visible only to the administrator, even when earlier grants exist.
+- Children start with an empty library. Approve individual episodes after review. Keep child-only films available to the selected children and the administrator. Block sharing of these films and their excerpts.
 - Pair the device, authorize its profiles and protect administration with a PIN. Never accept role claims from a form.
 - Apply the same decision to search results, previews, recommendations, subtitles, progress, complete files and each byte range. Hide empty seasons and series.
 - After revocation, check pending jobs, refresh sessions and caches, and recover offline copies. An offline device cannot receive an immediate revocation.

@@ -1,5 +1,5 @@
 from unittest import TestCase
-from access import (Household, Session, Title, can_view, can_edit,
+from access import (Household, Session, Title, can_view, can_edit, can_publish,
                      set_access, transfer_role, is_admin)
 
 everyone = frozenset(('admin', 'adult', 'child'))
@@ -24,11 +24,27 @@ class Permissions(TestCase):
         self.assertFalse(can_view(h, Session('guest', 'pc'), Title()))
 
     def test_kids_and_devices(self):
-        t = set_access(h, dad, Title(), private=True, adults=frozenset(),
+        t = set_access(h, dad, Title(kids_only=True), private=False, adults=frozenset(),
                      children=frozenset({'child'}), devices=frozenset({'tv'}))
         self.assertTrue(can_view(h, child, t))
         self.assertFalse(can_view(h, Session('child', 'pc'), t))
         self.assertFalse(can_view(h, adult, t))
+
+    def test_private_wins_over_old_grants(self):
+        title = Title(private=True, children=frozenset({"child"}), adults=frozenset({"adult"}))
+        self.assertFalse(can_view(h, child, title))
+        self.assertFalse(can_view(h, adult, title))
+        self.assertTrue(can_view(h, dad, title))
+
+    def test_viewing_and_publication_are_separate(self):
+        title = Title(local_only=True, children=frozenset({"child"}))
+        self.assertTrue(can_view(h, child, title))
+        self.assertFalse(can_publish(h, child, Title()))
+        self.assertFalse(can_publish(h, adult, Title()))
+        self.assertTrue(can_publish(h, dad, Title()))
+        for source in (title, Title(private=True), Title(kids_only=True)):
+            self.assertFalse(can_publish(h, dad, source))
+            self.assertFalse(can_publish(h, dad, Title(), sources=[source]))
 
     def test_role_transfer(self):
         successor = transfer_role(h, dad, 'adult')

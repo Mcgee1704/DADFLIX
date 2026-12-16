@@ -93,7 +93,7 @@ def highlights(cuts, marks):
 def plan_rows(manifest):
     book = json.loads(manifest.read_text(encoding="utf-8"))
     require(book.get("version") == 1, "Unsupported plan format")
-    known, originals = set(), {}
+    known, originals, local_only = set(), {}, set()
     for item in book["titles"]:
         if item.get("audience") != "family":
             continue
@@ -105,8 +105,13 @@ def plan_rows(manifest):
             item = dict(item, kind="Episode")
         kind = item["kind"]
         require(kind in ("Film", "Episode", "Short"), "Unknown title type")
+        require(type(item.get("localOnly", False)) is bool, "Invalid localOnly setting")
+        if item.get("localOnly"):
+            local_only.add(key)
         if kind == "Short":
             require(item.get("from") in originals, "Missing approved source timeline")
+            if item["from"] in local_only:
+                item = dict(item, localOnly=True)
             cuts = highlights(originals[item["from"]], item["marks"])
         else:
             cuts = []
@@ -187,7 +192,7 @@ def render(folder, project, item, cuts, meta):
             "-vf", "scale=1440:-2", "-q:v", "2", str(folder/(key+".jpg"))], check=True)
     poster = folder/(key+".jpg")
     # Only these fields may leave the workstation.
-    row = {k: item[k] for k in ("id", "title", "kind", "description", "year", "series", "season")
+    row = {k: item[k] for k in ("id", "title", "kind", "description", "year", "series", "season", "localOnly")
            if k in item}
     return dict(row, **m, size=target.stat().st_size, sha256=digest(target), poster=digest(poster))
 

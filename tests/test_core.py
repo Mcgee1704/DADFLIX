@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from dadflix import highlights, plan_rows, external, ROOT, frame
-from server import interval
+from server import handler, interval
 
 class Pipeline(unittest.TestCase):
     def test_episode_plans_from_both_releases(self):
@@ -18,6 +18,27 @@ class Pipeline(unittest.TestCase):
                 [(entry,cuts)]=plan_rows(book)
                 self.assertEqual(entry["kind"],"Episode")
                 self.assertEqual(cuts,[(folder/"clip.mp4",0,25)])
+
+    def test_household_only_carries_over_to_a_short(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            (folder/"clip.mp4").touch()
+            book = folder/"cuts.json"
+            original = dict(id="walk", title="Walk", kind="Film", audience="family",
+                            localOnly=True, cuts=[["clip.mp4", 0, 12]])
+            short = {"id":"cut", "kind":"Short", "title":"Path", "from":"walk",
+                     "marks":[3], "audience":"family", "localOnly":False}
+            book.write_text(json.dumps(dict(version=1, titles=[original, short])))
+            rows = [item for item, _ in plan_rows(book)]
+            self.assertTrue(all(item["localOnly"] for item in rows))
+            (folder/"catalog.json").write_text(json.dumps(dict(titles=rows)))
+            for row in rows:
+                for suffix in (".mp4", ".jpg"):
+                    (folder/(row["id"]+suffix)).touch()
+            handler(folder, [])
+            for key in ("walk", "cut"):
+                with self.assertRaisesRegex(ValueError, "household playback"):
+                    handler(folder, [key])
 
     def test_return_to_originals(self):
         cuts=[("a",25,175),("b",250,400)]

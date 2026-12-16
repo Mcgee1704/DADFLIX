@@ -14,6 +14,12 @@ Listen for a question that comes back later. A child might describe a first rehe
 
 Review names spoken in the background, signs, addresses and other people in the frame. Decide who may watch the finished film before exporting it. Keep the source log, recordings and real catalog out of the public repository.
 
+## Review for a child profile
+
+Review the complete picture and sound of each edit. Consider frightening scenes, sudden noise, language and actions a young viewer might imitate. Record a suggested age band and a short reason in the private log. When the evidence is incomplete, leave the title out of the child profile until a caregiver reviews it.
+
+Check separately who appears in the footage. For a children's event, a personal portrait or a special cut for the children, keep the export at home with `"localOnly": true`. Review incidental appearances and consent case by case. An age recommendation can never authorize sharing.
+
 ## A highlight crossing a cut
 
 | Program seconds | Original | Source seconds |

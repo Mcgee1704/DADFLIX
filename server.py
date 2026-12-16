@@ -31,6 +31,8 @@ def handler(base, share):
         key = row["id"]
         if not re.fullmatch("[a-z0-9][a-z0-9_-]{0,47}",key):
             raise ValueError("ID")
+        if key in approved and row.get("localOnly", False) is not False:
+            raise ValueError("This title is restricted to household playback")
         row["share"] = key in approved
         approved.discard(key)
         for ext in (".mp4",".jpg"):
