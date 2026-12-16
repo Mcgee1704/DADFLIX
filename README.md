@@ -47,7 +47,7 @@ Open [DADFLIX on this computer](http://127.0.0.1:8791/). The demo draws six anim
 | Series | Group episodes by series and season | Season artwork, episode views and motion previews |
 | Shorts | 1–12 highlights, source mapping, 1080 × 1920 framing and adjustable crop | Scene and pause analysis, subject tracking and graphic templates |
 | Television | Buildable Android USB player with a signed catalog | Tested on a Xiaomi Android 9 TV with an additional sync service |
-| Privacy | Explicit family exports, separate policy model and tests | PIN access, profiles, notes and permissions for each version |
+| Privacy | Explicit family exports, standalone policy and PIN tests | PIN access, profiles, notes and permissions for each version |
 | Sharing | Enable individual IDs for Web Share or MP4 download | A single owner action queues a review and scheduling job in YouTube Studio |
 
 **One click can authorize the work.** In the household installation only the unlocked owner can queue a publication. Missing rights or failed quality checks block the job. The public player opens the system share sheet where supported. You choose the recipient and confirm the transfer. No channel credentials or unattended uploader are included. [Follow the publishing workflow](docs/Sharing.md).
@@ -66,6 +66,7 @@ A file can decode perfectly and still stutter on screen. We sampled all **170 MP
 - [Build the TV app and prepare a USB drive](docs/Android-TV.md)
 - [Render the opening titles and original sound](docs/Intros.md)
 - [Protect sources and manage access](docs/Privacy.md)
+- [Explore the household setup proposal](https://github.com/Mcgee1704/DADFLIX/wiki/Household-setup)
 - [Instructions for AI agents](AGENTS.md) and [sources and tools](docs/References.md)
 
 **Public release 0.2.0.** The TV measurements cover household player 2.3. All published scenes were made for this demo. The [MIT license](LICENSE) covers the project code. Your recordings stay yours.
